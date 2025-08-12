@@ -1,21 +1,42 @@
-//Тоглогчийн ээлжийг хадгалах хувьсагч, нэгдүгээр тоглогчийг 0, хоёрдугаар тоглогчийг 1 гэж тэмдэглэе.
-var activePlayer = 0;
-// Тоглогчдын цуглуулсан оноог хадгалах хувьсагч
-var scores = [0, 0];
+// togloomiin bvh gazart ashiglah globali huvisagchdiig end zarlana
+// ali toglogch shoo shideh ve gedgiig end hadgalna
+var activePlayer;
+// hoyr toglogchiig tsugluulsan onoonuud
+var scores;
+//idevhtei toglogchiin tsugluulj bgaa onoo
+var roundScore;
+// shoonii zurgiig vzvvleh elementiig Dom - oos haij olood end hadgalna
+var diceDom = document.querySelector(".dice");
 
+// togloom shineer ehlehed beldene
+function initGame(){
+//Тоглогчийн ээлжийг хадгалах хувьсагч, нэгдүгээр тоглогчийг 0, хоёрдугаар тоглогчийг 1 гэж тэмдэглэе.
+activePlayer = 0;
+// Тоглогчдын цуглуулсан оноог хадгалах хувьсагч
+scores = [0, 0];
 // Тоглогчийн ээлжиндээ цуглуулж байгаа оноог хадгалах хувьсагч
-var roundScore = 0;
-//Шооны аль талаараа буусныг хадгалах хувьсагч хэрэгтэй, 1-6 гэсэн утгыг энэ хувьсагчид санамсаргүйгээр үүсгэж өгнө.
-// var dice = Math.floor(Math.random() * 6) + 1;
+roundScore = 0;
 
 //Програм эхлэхэд бэлтгэе
 
-document.getElementById("score-0").textContent = 0;
-document.getElementById("score-1").textContent = 0;
-document.getElementById("current-0").textContent = 0;
-document.getElementById("current-1").textContent = 0;
-var diceDom = document.querySelector(".dice");
+document.getElementById("score-0").textContent = '0';
+document.getElementById("score-1").textContent = '0';
+document.getElementById("current-0").textContent = '0';
+document.getElementById("current-1").textContent = '0';
+// toglogchdiin neriig butsaah
+document.getElementById("name-0").textContent = "Player 1";
+document.getElementById("name-1").textContent = "Player 2";
+
+document.querySelector(".player-0-panel").classList.remove("winner");
+document.querySelector(".player-1-panel").classList.remove("winner");
+
+document.querySelector(".player-0-panel").classList.remove("active");
+document.querySelector(".player-1-panel").classList.remove("active");
+
+document.querySelector(".player-0-panel").classList.add("active");
+
 diceDom.style.display = "none";
+}
 
 // Шоог шидэх эвент
 document.querySelector(".btn-roll").addEventListener("click", function() {
@@ -66,3 +87,5 @@ function switchToNextPlayer(){
         // Шоог түр алга болгоно
         diceDom.style.display = "none";
 }
+// shine togloom ehlvvleh tovch event
+document.querySelector('.btn-new').addEventListener('click', initGame);
